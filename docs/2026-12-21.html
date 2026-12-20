@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MAX 情報站">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<title>MAX 每日情報 — 2026-12-21</title>
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg-elevated: #161616;
+    --card-bg: #1a1a1a;
+    --card-border: #262626;
+    --card-hover: #2a2a2a;
+    --text: #f0f0f0;
+    --text-secondary: #a0a0a0;
+    --text-dim: #666;
+    --accent-crypto: #f7931a;
+    --accent-gold: #ffd700;
+    --accent-tw-stocks: #e53935;
+    --accent-us-stocks: #34d399;
+    --accent-ai: #a78bfa;
+    --accent-dev: #22d3ee;
+    --link: #60a5fa;
+    --glow: rgba(96, 165, 250, 0.08);
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang TC', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    padding-top: var(--safe-top);
+    padding-bottom: var(--safe-bottom);
+  }
+
+  .container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 16px 20px calc(80px + var(--safe-bottom));
+  }
+
+  /* Header */
+  header {
+    text-align: center;
+    padding: 32px 0 24px;
+    position: relative;
+  }
+
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-ai), var(--accent-dev));
+    border-radius: 1px;
+  }
+
+  header .logo {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  header h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #fff 0%, #aaa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 6px;
+  }
+
+  header .date {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+
+  header .stats {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 16px;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+  }
+
+  header .stats span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* Navigation dots */
+  .nav-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 20px 0;
+    margin-bottom: 8px;
+  }
+
+  .nav-dot {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    text-decoration: none;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    transition: all 0.2s;
+  }
+
+  .nav-dot:active {
+    transform: scale(0.92);
+  }
+
+  /* Sector */
+  .sector {
+    margin-bottom: 28px;
+  }
+
+  .sector-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding: 0 4px;
+  }
+
+  .sector-header .indicator {
+    width: 3px;
+    height: 20px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .sector-header h2 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    flex: 1;
+  }
+
+  .sector-header .badge {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    background: var(--card-bg);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  /* News card */
+  .news-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    transition: all 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .news-card:active {
+    background: var(--card-hover);
+    transform: scale(0.99);
+  }
+
+  .news-card .meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+
+  .news-card .source {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+
+  .news-card .time {
+    font-size: 0.65rem;
+    color: var(--text-dim);
+  }
+
+  .news-card h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    line-height: 1.45;
+  }
+
+  .news-card h3 a {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .news-card .summary {
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+  }
+
+  .news-card .tags {
+    margin-top: 8px;
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+
+  .news-card .tag {
+    font-size: 0.65rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.05);
+    color: var(--text-dim);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  /* Empty state */
+  .empty {
+    text-align: center;
+    color: var(--text-dim);
+    padding: 16px;
+    font-size: 0.85rem;
+    background: var(--card-bg);
+    border-radius: 14px;
+    border: 1px dashed var(--card-border);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 24px 0 16px;
+    margin-top: 12px;
+  }
+
+  footer a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.8rem;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    transition: all 0.2s;
+  }
+
+  footer a:active { background: var(--card-hover); }
+
+  footer .powered {
+    margin-top: 16px;
+    font-size: 0.7rem;
+    color: var(--text-dim);
+  }
+
+  /* Smooth scroll */
+  html { scroll-behavior: smooth; }
+
+  /* Selection */
+  ::selection {
+    background: rgba(96, 165, 250, 0.3);
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">MAX Daily Intel</div>
+    <h1>每日情報站</h1>
+    <div class="date">2026 年 12 月 21 日（一）</div>
+    <div class="stats">
+      <span>11 則情報</span>
+      <span>7 大板塊</span>
+    </div>
+  </header>
+
+  <nav class="nav-dots">
+    <a class="nav-dot" href="#crypto" title="加密貨幣" style="border-color:var(--accent-crypto)">&#x1f4b0;</a>
+    <a class="nav-dot" href="#gold" title="黃金商品" style="border-color:var(--accent-gold)">&#x1f947;</a>
+    <a class="nav-dot" href="#tw_stocks" title="台股" style="border-color:#e53935">&#x1f1f9;&#x1f1fc;</a>
+    <a class="nav-dot" href="#us_stocks" title="美股" style="border-color:var(--accent-stocks)">&#x1f1fa;&#x1f1f8;</a>
+    <a class="nav-dot" href="#ai" title="AI 產業" style="border-color:var(--accent-ai)">&#x1f916;</a>
+    <a class="nav-dot" href="#dev" title="開發靈感" style="border-color:var(--accent-dev)">&#x1f6e0;&#xfe0f;</a>
+  </nav>
+
+  
+  <section class="sector" id="crypto">
+    <div class="sector-header">
+      <div class="indicator" style="background:#f7931a"></div>
+      <h2>&#x1f4b0; 加密貨幣</h2>
+      <span class="badge">2 則</span>
+    </div>
+    <div class="news-card">
+      <div class="source">The Block</div>
+      <h3><a href="https://www.theblock.co/news/ecosystems/2026-12-20-late-ondo-founders-mother-wins-delaware-ruling-in-fight-for-control-of-tokenization-firm-wsj-456249" target="_blank" rel="noopener">Ondo 創辦人之母勝訴，ONDO 代幣單日重挫 14%</a></h3>
+      <div class="summary">已故 Ondo Finance 創辦人的母親在美國德拉瓦州（Delaware）法院取得有利裁決，爭奪這家代幣化公司的控制權，市場反應使 ONDO 代幣 24 小時內下跌近 14%。公司治理不確定性升高，會直接衝擊 RWA（真實世界資產）代幣化龍頭的估值與機構信心。持有者宜留意後續上訴與管理層變動，短線避免追價。</div>
+      <div class="tags"><span class="tag">RWA</span><span class="tag">公司治理</span><span class="tag">ONDO</span><span class="tag">法律訴訟</span></div>
+    </div>
+    <div class="news-card">
+      <div class="source">The Block</div>
+      <h3><a href="https://www.theblock.co/news/defi/2026-12-20-attacker-mints-two-septillion-fake-doge-on-doge-gay-bridge-walks-off-with-5-million-456245" target="_blank" rel="noopener">駭客在 doge.gay 跨鏈橋鑄造天量偽 DOGE，捲走 500 萬美元</a></h3>
+      <div class="summary">攻擊者在 doge.gay 跨鏈橋鑄出約兩個 septillion（10 的 24 次方）的無擔保假 DOGE，並換成真實加密資產，獲利約 500 萬美元。這是近期一連串跨鏈橋遭「無限鑄幣」攻擊的又一例，顯示橋接合約的鑄造權限驗證仍是系統性弱點。使用者應減少停留在小型跨鏈橋的資產，優先選擇經多重驗證的橋。</div>
+      <div class="tags"><span class="tag">跨鏈橋</span><span class="tag">駭客攻擊</span><span class="tag">DeFi 安全</span><span class="tag">DOGE</span></div>
+    </div>
+  </section>
+
+  <section class="sector" id="gold">
+    <div class="sector-header">
+      <div class="indicator" style="background:#ffd700"></div>
+      <h2>&#x1f947; 黃金商品</h2>
+      <span class="badge">2 則</span>
+    </div>
+    <div class="news-card">
+      <div class="source">ForexLive</div>
+      <h3><a href="https://investinglive.com/news/china-signals-bigger-fiscal-push-for-2027-and-gives-a-nod-to-a-gradually-stronger-yuan/" target="_blank" rel="noopener">中國釋出 2027 年擴大財政力道訊號，並默許人民幣緩步升值</a></h3>
+      <div class="summary">中國官方明確表態對人民幣逐步走強感到可接受，並暗示 2027 年財政政策更積極。這對外匯市場是最重要的訊息，可能鼓勵離岸人民幣多頭，並支撐澳幣等中國概念貨幣；更積極的財政也意味政府債券供給增加，即使降息仍可能推升中國殖利率。人民幣走強通常利多以美元計價的黃金與商品，可留意相關貨幣與大宗商品的連動機會。</div>
+      <div class="tags"><span class="tag">中國</span><span class="tag">人民幣</span><span class="tag">財政政策</span><span class="tag">外匯</span></div>
+    </div>
+    <div class="news-card">
+      <div class="source">ForexLive</div>
+      <h3><a href="https://investinglive.com/news/us-senate-clears-china-chip-curbs-package-house-faces-two-thirds-vote-monday/" target="_blank" rel="noopener">美國參議院通過對中晶片限制法案，眾議院週一需三分之二多數表決</a></h3>
+      <div class="summary">參議院已通過對中國晶片的限制方案，下一步由眾議院週一以三分之二門檻表決。這為 Nvidia（輝達）與美國晶片業增添消息風險，晶片設備商的海外銷售也將受更嚴格限制，日韓台半導體股可能隨盟友是否跟進管制而波動。眾議院表決是短期關鍵，若失敗壓力將緩解，投資人宜留意風險資產的避險情緒。</div>
+      <div class="tags"><span class="tag">晶片出口管制</span><span class="tag">美中關係</span><span class="tag">半導體</span><span class="tag">Nvidia</span></div>
+    </div>
+  </section>
+
+  <section class="sector" id="tw_stocks">
+    <div class="sector-header">
+      <div class="indicator" style="background:#e53935"></div>
+      <h2>&#x1f1f9;&#x1f1fc; 台股</h2>
+      <span class="badge">2 則</span>
+    </div>
+    <div class="news-card">
+      <div class="source">經濟日報</div>
+      <h3><a href="https://money.udn.com/money/story/5607/9952052" target="_blank" rel="noopener">暖身封關行情，台股多頭氣勢增溫，內資集氣衝 4 萬點</a></h3>
+      <div class="summary">台股 2026 年進入封關倒數，AI 指標股止穩回神，加上上週五美股四大指數收紅、台指期夜盤大漲，多頭氣勢明顯升溫。這代表近期劇烈回檔後市場信心修復，內資有意在年底作帳行情中挑戰 4 萬點關卡。可關注 AI 權值股動向，但需留意震盪仍大，勿過度追高。</div>
+      <div class="tags"><span class="tag">台股</span><span class="tag">封關行情</span><span class="tag">AI 股</span><span class="tag">台指期</span></div>
+    </div>
+    <div class="news-card">
+      <div class="source">經濟日報</div>
+      <h3><a href="https://money.udn.com/money/story/5607/9952097" target="_blank" rel="noopener">外資持股台積電探 21 年低點，多空論戰升溫</a></h3>
+      <div class="summary">外資今年累計賣超台股逾 3.5 兆元，創史上最大單年賣超，台積電外資持股比重降至 67.39%，為近 21 年新低。樂觀派認為低持股水位保留日後回補空間，保守派則擔心賣壓未止會壓抑上攻動能。操作上可觀察外資是否轉為買超，作為趨勢轉折的參考訊號。</div>
+      <div class="tags"><span class="tag">外資</span><span class="tag">台積電</span><span class="tag">賣超</span><span class="tag">台股</span></div>
+    </div>
+  </section>
+
+  <section class="sector" id="us_stocks">
+    <div class="sector-header">
+      <div class="indicator" style="background:#4caf50"></div>
+      <h2>&#x1f1fa;&#x1f1f8; 美股</h2>
+      <span class="badge">2 則</span>
+    </div>
+    <div class="news-card">
+      <div class="source">MarketWatch</div>
+      <h3><a href="https://www.marketwatch.com/story/how-micron-morphed-into-one-of-americas-biggest-moneymakers-in-three-charts-6a10ffa7?mod=mw_rss_topstories" target="_blank" rel="noopener">美光如何成為美國最賺錢的公司之一：三張圖看懂</a></h3>
+      <div class="summary">在標普 500 成分股中，明年營業利潤將高於美光的只有 Nvidia（輝達），顯示記憶體在 AI 熱潮下的獲利大幅躍升。這反映 AI 資料中心對 HBM 與記憶體的強勁需求，也使美光成為 AI 供應鏈的核心受惠者。可留意記憶體報價循環是否見頂，作為評價與進出場依據。</div>
+      <div class="tags"><span class="tag">美光</span><span class="tag">記憶體</span><span class="tag">AI 供應鏈</span><span class="tag">獲利</span></div>
+    </div>
+    <div class="news-card">
+      <div class="source">WSJ Markets</div>
+      <h3><a href="https://www.wsj.com/finance/a-crypto-billionaires-sudden-death-has-left-his-fortune-and-company-in-limbo-76f97229?mod=rss_markets_main" target="_blank" rel="noopener">加密富豪驟逝，財產與公司陷入僵局</a></h3>
+      <div class="summary">Ondo Finance 創辦人 Nate Allman 驟逝後，其家人、前同事與朋友為遺產與公司控制權展開爭奪。此案牽動數十億美元的代幣化資產公司治理，並已造成 ONDO 代幣大跌，凸顯加密公司創辦人的繼承與接班風險。投資加密專案時，宜留意創辦人持股集中與治理安排。</div>
+      <div class="tags"><span class="tag">Ondo</span><span class="tag">遺產糾紛</span><span class="tag">公司治理</span><span class="tag">加密貨幣</span></div>
+    </div>
+  </section>
+
+  <section class="sector" id="ai">
+    <div class="sector-header">
+      <div class="indicator" style="background:#7c4dff"></div>
+      <h2>&#x1f916; AI 產業</h2>
+      <span class="badge">2 則</span>
+    </div>
+    <div class="news-card">
+      <div class="source">TechCrunch AI</div>
+      <h3><a href="https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/" target="_blank" rel="noopener">美國參議院通過新晶片出口管制法案</a></h3>
+      <div class="summary">參議院通過新的晶片出口管制法案，眾議院最快週一審議。若順利過關，將進一步限縮 AI 晶片與設備對中國的出口，衝擊 Nvidia（輝達）等供應商的中國業務。需密切關注眾議院表決結果與盟國是否跟進。</div>
+      <div class="tags"><span class="tag">晶片出口管制</span><span class="tag">AI 晶片</span><span class="tag">美中科技戰</span><span class="tag">政策</span></div>
+    </div>
+    <div class="news-card">
+      <div class="source">The Verge AI</div>
+      <h3><a href="https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem" target="_blank" rel="noopener">OpenAI 宣稱再解開一道千禧年大獎數學難題</a></h3>
+      <div class="summary">OpenAI 表示已解決一道困擾頂尖數學家數十年的開放難題，若獲驗證，將是 AI 突破性成就的又一例，也讓數學界難以跟上其進展。這顯示 AI 推理能力正快速逼近研究級數學，但在同儕驗證前仍應保持審慎。可追蹤獨立數學家的驗證結果。</div>
+      <div class="tags"><span class="tag">OpenAI</span><span class="tag">數學</span><span class="tag">AI 推理</span><span class="tag">千禧年大獎</span></div>
+    </div>
+  </section>
+
+  <section class="sector" id="dev">
+    <div class="sector-header">
+      <div class="indicator" style="background:#00bcd4"></div>
+      <h2>&#x1f6e0;&#xfe0f; 開發靈感</h2>
+      <span class="badge">1 則</span>
+    </div>
+    <div class="news-card">
+      <div class="source">Product Hunt</div>
+      <h3><a href="https://www.producthunt.com/products/tarry" target="_blank" rel="noopener">Tarry：在你自己電腦上運行 AI 的個人助理</a></h3>
+      <div class="summary">Tarry 是一款讓 AI 在使用者自己 PC 本機運行的個人助理，主打資料不外流。隨著隱私與本地端模型需求升高，這類本地優先（local-first）工具值得開發者關注。可試用並評估其對本地模型的支援與擴充性。</div>
+      <div class="tags"><span class="tag">本地 AI</span><span class="tag">個人助理</span><span class="tag">隱私</span><span class="tag">Product Hunt</span></div>
+    </div>
+  </section>
+
+
+  <footer>
+    <a href="index.html">&#x1f4c5; 所有期數</a>
+    <div class="powered">Powered by Claude Code</div>
+  </footer>
+</div>
+</body>
+</html>
